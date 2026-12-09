@@ -5,6 +5,14 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let typingToken = 0;
 
+  // Monochrome alpha masks, tinted with theme colors via CSS mask-image.
+  const LOGOS = {
+    "Habitanto": "assets/logos/habitanto.png",
+    "Tribal Worldwide Guatemala": "assets/logos/tribal.svg",
+    "TAOTech Ideas": { src: "assets/logos/taotech.png", inset: "6px 5px" },
+    "YakuPura": "assets/logos/yakupura.png",
+  };
+
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -25,7 +33,19 @@
 
         const body = el("div");
         const head = el("div", "job__head");
-        head.append(el("h3", "job__company", job.company), el("span", "job__role", job.role));
+        const entry = LOGOS[job.company];
+        if (entry) {
+          const logo = typeof entry === "string" ? entry : entry.src;
+          const mark = el("span", "job__logo");
+          mark.setAttribute("aria-hidden", "true");
+          // Absolute URL: relative url() inside a custom property would resolve against the stylesheet.
+          mark.style.setProperty("--logo", `url("${new URL(logo, document.baseURI).href}")`);
+          if (entry.inset) mark.style.setProperty("--logo-inset", entry.inset);
+          head.append(mark);
+        }
+        const title = el("div", "job__title");
+        title.append(el("h3", "job__company", job.company), el("span", "job__role", job.role));
+        head.append(title);
 
         const points = el("ul", "job__list");
         job.points.forEach((p) => points.append(el("li", null, p)));

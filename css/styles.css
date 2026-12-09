@@ -403,7 +403,29 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
 .job__meta { display: grid; gap: 4px; align-content: start; }
 .job__date { font: 500 0.8rem var(--font-mono); color: var(--primary); }
 .job__place { font-size: 0.85rem; color: var(--on-surface-variant); }
-.job__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.job__head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.job__title { display: grid; gap: 2px; min-width: 0; }
+
+/* Company logo: theme-tinted mask inside a tonal M3 container */
+.job__logo {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  border-radius: var(--shape-md);
+  background: var(--secondary-container);
+  position: relative;
+  margin-right: 4px;
+}
+.job__logo::before {
+  content: "";
+  position: absolute;
+  inset: var(--logo-inset, 9px 10px);
+  background: var(--on-secondary-container);
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.job:hover .job__logo { background: var(--primary-container); }
+.job:hover .job__logo::before { background: var(--on-primary-container); }
 .job__company { font-size: 1.25rem; font-weight: 600; }
 .job__role { font: 400 0.85rem var(--font-mono); color: var(--on-surface-variant); }
 .job__list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
