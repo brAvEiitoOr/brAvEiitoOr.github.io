@@ -5,14 +5,6 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let typingToken = 0;
 
-  // Monochrome alpha masks, tinted with theme colors via CSS mask-image.
-  const LOGOS = {
-    "Habitanto": "assets/logos/habitanto.png",
-    "Tribal Worldwide Guatemala": "assets/logos/tribal.svg",
-    "TAOTech Ideas": { src: "assets/logos/taotech.png", inset: "6px 5px" },
-    "YakuPura": "assets/logos/yakupura.png",
-  };
-
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -20,58 +12,14 @@
     return node;
   };
 
-  /* ---------- Rendering ---------- */
+  /* ---------- Rendering (templates live in render.js) ---------- */
 
   function renderTimeline(jobs) {
-    const list = document.getElementById("timeline");
-    list.replaceChildren(
-      ...jobs.map((job) => {
-        const item = el("li", "job reveal");
-
-        const meta = el("div", "job__meta");
-        meta.append(el("span", "job__date", job.date), el("span", "job__place", job.place));
-
-        const body = el("div");
-        const head = el("div", "job__head");
-        const entry = LOGOS[job.company];
-        if (entry) {
-          const logo = typeof entry === "string" ? entry : entry.src;
-          const mark = el("span", "job__logo");
-          mark.setAttribute("aria-hidden", "true");
-          // Absolute URL: relative url() inside a custom property would resolve against the stylesheet.
-          mark.style.setProperty("--logo", `url("${new URL(logo, document.baseURI).href}")`);
-          if (entry.inset) mark.style.setProperty("--logo-inset", entry.inset);
-          head.append(mark);
-        }
-        const title = el("div", "job__title");
-        title.append(el("h3", "job__company", job.company), el("span", "job__role", job.role));
-        head.append(title);
-
-        const points = el("ul", "job__list");
-        job.points.forEach((p) => points.append(el("li", null, p)));
-
-        const chips = el("ul", "chips");
-        job.stack.forEach((s) => chips.append(el("li", "chip", s)));
-
-        body.append(head, points, chips);
-        item.append(meta, body);
-        return item;
-      })
-    );
+    document.getElementById("timeline").innerHTML = window.Render.timeline(jobs, { reveal: true });
   }
 
   function renderSkills(groups) {
-    const grid = document.getElementById("skills-grid");
-    grid.replaceChildren(
-      ...groups.map((group) => {
-        const card = el("article", "card skill-group reveal");
-        card.append(el("p", "label mono", group.label));
-        const chips = el("ul", "chips");
-        group.items.forEach((s) => chips.append(el("li", "chip chip--tonal", s)));
-        card.append(chips);
-        return card;
-      })
-    );
+    document.getElementById("skills-grid").innerHTML = window.Render.skills(groups, { reveal: true });
   }
 
   /* ---------- Terminal typing ---------- */
