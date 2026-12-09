@@ -1,1 +1,146 @@
-<h2>Hola Mundo</h2>
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edwin Bravo · Full Stack Developer</title>
+  <meta name="description" content="Edwin Bravo — Full Stack Developer (Laravel, Python, JavaScript, AI integrations).">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2300522F'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='30' fill='%23A0F4C1'>&gt;_</text></svg>">
+
+  <script>
+    // Apply saved preferences before paint to avoid a flash of the wrong theme/language.
+    (function () {
+      var theme = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      var lang = localStorage.getItem('lang') ||
+        ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.lang = lang;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..600&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=dark_mode,download,light_mode,mail,school,terminal,translate,work&display=block">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <header class="top-app-bar">
+    <a class="brand" href="#top" aria-label="Edwin Bravo">
+      <span class="brand__prompt">~/</span>edwin<span class="caret" aria-hidden="true">_</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__item" href="#about"><span class="material-symbols-rounded" aria-hidden="true">terminal</span><span data-i18n="nav.about">Sobre mí</span></a>
+      <a class="nav__item" href="#experience"><span class="material-symbols-rounded" aria-hidden="true">work</span><span data-i18n="nav.experience">Experiencia</span></a>
+      <a class="nav__item" href="#skills"><span class="material-symbols-rounded" aria-hidden="true">school</span><span data-i18n="nav.skills">Skills</span></a>
+      <a class="nav__item" href="#contact"><span class="material-symbols-rounded" aria-hidden="true">mail</span><span data-i18n="nav.contact">Contacto</span></a>
+    </nav>
+
+    <div class="actions">
+      <div class="segmented" role="group" aria-label="Language / Idioma">
+        <button type="button" class="segmented__btn" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="segmented__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="theme" aria-label="Cambiar tema">
+        <span class="material-symbols-rounded" aria-hidden="true">light_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible para nuevos proyectos</span></p>
+        <h1 class="display">Edwin Bravo</h1>
+        <p class="headline"><span class="mono accent">Full Stack Developer</span> <span data-i18n="hero.focus">· Laravel · Python · JS · IA</span></p>
+        <p class="body-lg" data-i18n="hero.summary">Construyo y mantengo sistemas en producción para ERP, facturación electrónica e inmobiliarias. Hoy me enfoco en llevar IA a usuarios reales: RAG, servidores MCP e integraciones con LLM.</p>
+        <div class="hero__cta">
+          <a class="btn btn--filled" href="#contact"><span class="material-symbols-rounded" aria-hidden="true">mail</span><span data-i18n="hero.contact">Contáctame</span></a>
+          <a class="btn btn--tonal" id="cv-link" href="assets/cv-es.pdf" download><span class="material-symbols-rounded" aria-hidden="true">download</span><span data-i18n="hero.cv">Descargar CV</span></a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Terminal">
+        <div class="terminal__bar">
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal__title mono">edwin@quito: ~</span>
+        </div>
+        <pre class="terminal__body mono" id="terminal" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title"><span class="mono comment">//</span> <span data-i18n="nav.about">Sobre mí</span></h2>
+      <div class="stats">
+        <div class="card stat"><span class="stat__value">5+</span><span class="stat__label" data-i18n="stats.years">años en producción</span></div>
+        <div class="card stat"><span class="stat__value">4</span><span class="stat__label" data-i18n="stats.companies">empresas, 2 países</span></div>
+        <div class="card stat"><span class="stat__value">2</span><span class="stat__label" data-i18n="stats.migrations">migraciones de sistemas legacy</span></div>
+        <div class="card stat"><span class="stat__value">ES/EN</span><span class="stat__label" data-i18n="stats.langs">nativo · fluido (B2+)</span></div>
+      </div>
+      <p class="body-lg about__text" data-i18n="about.text">Me gusta hacerme cargo de un sistema de punta a punta: desde levantar requisitos con gente no técnica hasta desplegar en AWS serverless. Tengo experiencia migrando plataformas legacy sin detener el negocio que corre sobre ellas.</p>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <h2 class="section__title" id="exp-title"><span class="mono comment">//</span> <span data-i18n="nav.experience">Experiencia</span></h2>
+      <ol class="timeline" id="timeline"></ol>
+      <noscript><p>Activa JavaScript para ver la experiencia. / Enable JavaScript to see the experience.</p></noscript>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__title" id="skills-title"><span class="mono comment">//</span> <span data-i18n="nav.skills">Skills</span></h2>
+      <div class="skills" id="skills-grid"></div>
+
+      <div class="edu">
+        <article class="card card--outlined">
+          <p class="label mono" data-i18n="edu.label">educación</p>
+          <h3 class="title">Universidad de las Fuerzas Armadas ESPE</h3>
+          <p class="muted" data-i18n="edu.degree">Ingeniería en Tecnologías de la Información · 2018 – 2026</p>
+        </article>
+        <article class="card card--outlined">
+          <p class="label mono" data-i18n="certs.label">certificaciones</p>
+          <ul class="plain-list">
+            <li data-i18n="certs.iso">ISO/IEC 27001:2022 — Auditor Interno, Capitalis (2023)</li>
+            <li>NDG Linux Essentials, Cisco (2020)</li>
+            <li data-i18n="certs.extra">Ciberseguridad, criptografía e Industria 4.0 (2024)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="card card--primary contact__card">
+        <h2 class="section__title" id="contact-title"><span class="mono comment">//</span> <span data-i18n="nav.contact">Contacto</span></h2>
+        <p class="body-lg" data-i18n="contact.text">¿Tienes un proyecto o una vacante? Escríbeme y conversemos.</p>
+        <p class="mono contact__cmd"><span class="accent">$</span> <span data-i18n="contact.cmd">contactar</span> --email edwin-bravo2011@hotmail.com</p>
+        <div class="contact__links">
+          <a class="btn btn--filled" href="mailto:edwin-bravo2011@hotmail.com"><span class="material-symbols-rounded" aria-hidden="true">mail</span>Email</a>
+          <a class="btn btn--outlined" href="https://github.com/brAvEiitoOr" target="_blank" rel="noopener">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub</a>
+          <a class="btn btn--outlined" href="https://www.linkedin.com/in/braveiitoor" target="_blank" rel="noopener">
+            <svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© <span id="year"></span> Edwin Bravo</span>
+    <span class="muted" data-i18n="footer">hecho a mano con HTML, CSS y JS</span>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
