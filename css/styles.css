@@ -305,6 +305,21 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
   padding: 48px 0;
 }
 .hero__text { display: grid; gap: 18px; }
+.hero__id { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+/* Avatar: M3 large rounded shape with a tonal ring */
+.avatar {
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 36px;
+  background: var(--surface-container-high);
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+  transition: border-radius var(--dur-medium) var(--ease-emphasized);
+}
+.avatar:hover { border-radius: 50%; }
+
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 .eyebrow {
@@ -565,6 +580,7 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
   .skills { grid-template-columns: 1fr; }
   .job { padding: 20px; }
   .hero__cta .btn { flex: 1 1 auto; justify-content: center; }
+  .avatar { width: 96px; height: 96px; border-radius: 28px; }
 }
 
 @media (max-width: 380px) {

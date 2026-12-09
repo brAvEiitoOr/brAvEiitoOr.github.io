@@ -8,6 +8,7 @@ window.I18N = {
     ui: {
       skip: "Saltar al contenido",
       theme: "Cambiar tema",
+      photo: "Foto de Edwin Bravo",
       "nav.about": "Sobre mí",
       "nav.experience": "Experiencia",
       "nav.skills": "Skills",
@@ -104,6 +105,7 @@ window.I18N = {
     ui: {
       skip: "Skip to content",
       theme: "Toggle theme",
+      photo: "Photo of Edwin Bravo",
       "nav.about": "About",
       "nav.experience": "Experience",
       "nav.skills": "Skills",

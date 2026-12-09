@@ -89,6 +89,10 @@
       const value = dict.ui[node.dataset.i18nAria];
       if (value != null) node.setAttribute("aria-label", value);
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+      const value = dict.ui[node.dataset.i18nAlt];
+      if (value != null) node.alt = value;
+    });
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
     });
