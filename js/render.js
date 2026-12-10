@@ -10,8 +10,9 @@
   // Root-relative paths: a relative url() inside a custom property would
   // resolve against the stylesheet (css/) instead of the page.
   const LOGOS = {
+    "Casabaca": { src: "/assets/logos/casabaca.svg", inset: "6px 5px" },
     "Habitanto": { src: "/assets/logos/habitanto.png" },
-    "Tribal Worldwide Guatemala": { src: "/assets/logos/tribal.svg" },
+    "Tribal Worldwide Guatemala": { src: "/assets/logos/tribal.png", inset: "10px 6px" },
     "TAOTech Ideas": { src: "/assets/logos/taotech.png", inset: "6px 5px" },
     "YakuPura": { src: "/assets/logos/yakupura.png" },
   };

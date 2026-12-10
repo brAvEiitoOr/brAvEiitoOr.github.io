@@ -32,6 +32,7 @@
         out: [
           ["", "{\n"],
           ["t-key", '  "role"'], ["", ": "], ["t-str", `"${t.role}"`], ["", ",\n"],
+          ["t-key", '  "company"'], ["", ": "], ["t-str", '"Casabaca"'], ["", ",\n"],
           ["t-key", '  "location"'], ["", ": "], ["t-str", `"${t.location}"`], ["", ",\n"],
           ["t-key", '  "focus"'], ["", ": "], ["t-str", `"${t.focus}"`], ["", ",\n"],
           ["t-key", '  "experience"'], ["", ": "], ["t-str", '"5+ yrs"'], ["", "\n}"],
