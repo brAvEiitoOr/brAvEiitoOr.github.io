@@ -110,6 +110,8 @@
   function setTheme(theme) {
     root.dataset.theme = theme;
     localStorage.setItem("theme", theme);
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue("--surface-container").trim();
     document.querySelector("#theme-toggle .material-symbols-rounded").textContent =
       theme === "dark" ? "light_mode" : "dark_mode";
   }

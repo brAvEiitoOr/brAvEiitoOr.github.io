@@ -28,6 +28,7 @@
   <meta name="twitter:image" content="https://braveiitoor.github.io/assets/og-cover.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2300522F'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='30' fill='%23A0F4C1'>&gt;_</text></svg>">
 
+  <meta name="theme-color" content="#1b211d">
   <script>
     // Apply saved preferences before paint to avoid a flash of the wrong theme/language.
     (function () {
@@ -37,6 +38,8 @@
         ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
       document.documentElement.dataset.theme = theme;
       document.documentElement.lang = lang;
+      // Keep in sync with --surface-container in css/styles.css.
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#e9efe8' : '#1b211d';
     })();
   </script>
 
